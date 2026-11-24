@@ -41,12 +41,12 @@ export default defineConfig({
                 '**/vendor/**',
             ],
         },
-        // host: '0.0.0.0',   // ascultă pe toate interfețele
-        // port: 5173,
-        // cors: true,        // permite cereri cross-origin
-        // hmr: {
-        //     host: '10.150.0.108', // IP-ul serverului tău, ca telefonul să se conecteze corect
-        // },
+        host: '0.0.0.0',   // ascultă pe toate interfețele
+        port: 5173,
+        cors: true,        // permite cereri cross-origin
+        hmr: {
+            host: '10.150.0.101', // IP-ul serverului tău, ca telefonul să se conecteze corect
+        },
     },
     lint: {
         ignorePatterns: [

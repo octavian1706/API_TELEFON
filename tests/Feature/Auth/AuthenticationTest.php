@@ -4,6 +4,11 @@ use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Fortify\Features;
 
+test('the application entry point redirects to login', function () {
+    $this->get(route('home'))
+        ->assertRedirect(route('login'));
+});
+
 test('login screen can be rendered', function () {
     $response = $this->get(route('login'));
 

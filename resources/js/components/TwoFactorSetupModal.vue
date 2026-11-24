@@ -46,26 +46,26 @@ const pinInputContainerRef = useTemplateRef('pinInputContainerRef');
 const modalConfig = computed<TwoFactorConfigContent>(() => {
     if (props.twoFactorEnabled) {
         return {
-            title: 'Two-factor authentication enabled',
+            title: 'Autentificarea în doi pași este activă',
             description:
-                'Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.',
-            buttonText: 'Close',
+                'Autentificarea în doi pași este activă. Scanează codul QR sau introdu cheia în aplicația de autentificare.',
+            buttonText: 'Închide',
         };
     }
 
     if (showVerificationStep.value) {
         return {
-            title: 'Verify authentication code',
-            description: 'Enter the 6-digit code from your authenticator app',
-            buttonText: 'Continue',
+            title: 'Verifică codul de autentificare',
+            description: 'Introdu codul din 6 cifre din aplicația de autentificare',
+            buttonText: 'Continuă',
         };
     }
 
     return {
-        title: 'Enable two-factor authentication',
+        title: 'Activează autentificarea în doi pași',
         description:
-            'To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app',
-        buttonText: 'Continue',
+            'Pentru activare, scanează codul QR sau introdu cheia în aplicația de autentificare.',
+        buttonText: 'Continuă',
     };
 });
 
@@ -197,7 +197,7 @@ watch(
                                 class="absolute inset-0 top-1/2 h-px w-full bg-border"
                             />
                             <span class="relative bg-card px-2 py-1"
-                                >or, enter the code manually</span
+                                >sau introdu codul manual</span
                             >
                         </div>
 

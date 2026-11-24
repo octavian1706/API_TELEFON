@@ -8,7 +8,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Appearance settings',
+                title: 'Setări aspect',
                 href: edit(),
             },
         ],
@@ -17,15 +17,15 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Appearance settings" />
+    <Head title="Setări aspect" />
 
-    <h1 class="sr-only">Appearance settings</h1>
+    <h1 class="sr-only">Setări aspect</h1>
 
     <div class="max-w-xl space-y-6">
         <Heading
             variant="small"
-            title="Appearance settings"
-            description="Update the appearance settings for your account"
+            title="Setări aspect"
+            description="Actualizează aspectul aplicației"
         />
         <AppearanceTabs />
     </div>

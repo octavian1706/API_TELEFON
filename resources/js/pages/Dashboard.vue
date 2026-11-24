@@ -7,7 +7,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Dashboard',
+        title: 'Panou de control',
                 href: dashboard(),
             },
         ],
@@ -84,12 +84,12 @@ function share(count: number): string {
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Panou de control" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 md:p-6">
         <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight">Dashboard</h1>
+                <h1 class="text-2xl font-semibold tracking-tight">Panou de control</h1>
                 <p class="text-sm text-muted-foreground">
                     {{ stats.today }}
                     {{ stats.today === 1 ? 'înregistrare nouă azi' : 'înregistrări noi azi' }}

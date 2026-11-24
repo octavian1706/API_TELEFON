@@ -65,6 +65,7 @@ class RecordingController extends Controller
                     'transcris' => $rec->transcris,
                     'transcribe_error' => $rec->transcribe_error,
                     'segments' => $rec->segments,
+                    'synced' => $rec->synced,
                     'text' => $rec->text,
                     'created_at' => $rec->created_at->format('d.m.Y H:i'),
                 ]),

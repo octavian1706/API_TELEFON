@@ -20,12 +20,12 @@ import recordings from '@/routes/recordings';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Panou de control',
         href: dashboard(),
         icon: LayoutGrid,
     },
     {
-        title: 'Inregistrari',
+        title: 'Înregistrări',
         href: recordings.index.url(),
         icon: MicAudioLines
     }
@@ -33,12 +33,12 @@ const mainNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
+        title: 'Depozit',
         href: 'https://github.com/laravel/vue-starter-kit',
         icon: FolderGit2,
     },
     {
-        title: 'Documentation',
+        title: 'Documentație',
         href: 'https://laravel.com/docs/starter-kits#vue',
         icon: BookOpen,
     },

@@ -22,7 +22,7 @@
 
                     <div
                         class="bg-orange-500 text-accent shadow-[0px_0px_42px_0px_rgba(255,105,0,1)] w-full rounded-lg p-5 flex flex-col justify-between">
-                        <h1 class="text-3xl sm:text-5xl font-black">In asteptare</h1>
+                        <h1 class="text-3xl sm:text-5xl font-black">În așteptare</h1>
                         <p class="text-3xl sm:text-5xl text-right font-semibold">{{ stats.pending }}</p>
                     </div>
                 </div>
@@ -39,18 +39,18 @@
                             <TableRow>
                                 <TableHead class="w-[60px]">ID</TableHead>
                                 <TableHead>Fișier</TableHead>
-                                <TableHead class="w-[100px]">Marime</TableHead>
+                                <TableHead class="w-[100px]">Mărime</TableHead>
                                 <TableHead class="w-[100px]">Telefon</TableHead>
                                 <TableHead class="w-[120px]">Status</TableHead>
-                                <TableHead class="w-[100px]">Transcris</TableHead>
+                                <TableHead class="w-[100px]">Sincronizare</TableHead>
                                 <TableHead class="w-[150px]">Data</TableHead>
-                                <TableHead class="w-[150px]">Actiuni</TableHead>
+                                <TableHead class="w-[150px]">Acțiuni</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             <TableRow v-for="rec in filteredRecordings" :key="rec.id">
                                 <TableCell class="font-medium">{{ rec.id }}</TableCell>
-                                <TableCell>{{ rec.file_name }}</TableCell>
+                                <TableCell><p class="truncate max-w-xs">{{ rec.file_name }}</p></TableCell>
                                 <TableCell>{{ formatSize(rec.file_size) }}</TableCell>
                                 <TableCell>{{ rec.phone_number }}</TableCell>
                                 <TableCell>
@@ -61,13 +61,14 @@
                                 </TableCell>
                                 <TableCell>
                                     <div class="flex justify-center mr-5 items-center">
-                                        <div v-if="rec.transcris"
+                                        <div v-if="rec.synced"
                                             class="text-white font-medium bg-green-500 w-fit p-1 rounded-full shadow-[0px_0px_42px_0px_rgba(0,201,80,1)]">
                                             <Check class="w-3 h-3" />
                                         </div>
-                                        <span v-else class="text-muted-foreground flex items-center gap-1">
-                                            <Spinner v-tippy="'Procesare'" />
-                                        </span>
+                                        <div v-else
+                                            class="text-white font-medium bg-red-500 w-fit p-1 rounded-full">
+                                            <X class="w-3 h-3" />
+                                        </div>
                                     </div>
                                 </TableCell>
                                 <TableCell class="text-muted-foreground">{{ rec.created_at }}</TableCell>
@@ -77,12 +78,12 @@
                                             <button @click="toggleAudio(rec.id)" v-if="playingId !== rec.id"
                                                 v-tippy="'Porneste inregistrarea'">
                                                 <Play class="w-4" />
-                                                <span class="sr-only">Play recording</span>
+                                                <span class="sr-only">Pornește înregistrarea</span>
                                             </button>
                                             <button v-else @click="toggleAudio(rec.id)"
                                                 v-tippy="'Opreste inregistrarea'">
                                                 <Square class="w-4" />
-                                                <span class="sr-only">Stop recording</span>
+                                                <span class="sr-only">Oprește înregistrarea</span>
                                             </button>
                                         </div>
                                         <div v-else>-</div>
@@ -223,7 +224,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Check, Square, Play, ScrollText, Download } from '@lucide/vue';
+import { Check, Square, Play, ScrollText, Download, X } from '@lucide/vue';
 import Spinner from '@/components/ui/spinner/Spinner.vue';
 import Dialog from '@/components/ui/dialog/Dialog.vue';
 import DialogClose from '@/components/ui/dialog/DialogClose.vue';
@@ -262,6 +263,7 @@ export default {
         DialogTrigger,
         Button,
         Download,
+        X
     },
 
     props: {
